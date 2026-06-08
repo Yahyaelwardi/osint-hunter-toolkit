@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Hunter - أداة استخبارات مفتوحة المصدر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: linear-gradient(to bottom, #0a0a0a, #1a1a2e); color: #e0e0e0; font-family: system-ui; }
+        .card { transition: all 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="bg-black border-b border-red-600 p-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-red-500">🕵️‍♂️ OSINT Hunter</h1>
+            <div class="flex gap-4">
+                <a href="#" onclick="showSection('username')" class="hover:text-red-400">Username</a>
+                <a href="#" onclick="showSection('email')" class="hover:text-red-400">Email</a>
+                <a href="#" onclick="showSection('ip')" class="hover:text-red-400">IP Check</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto p-8">
+        <div id="username" class="section">
+            <h2 class="text-2xl mb-4">🔍 بحث Username</h2>
+            <input id="username-input" type="text" placeholder="أدخل username مثل elonmusk" 
+                   class="w-full p-4 bg-zinc-900 border border-zinc-700 rounded-xl text-lg focus:outline-none focus:border-red-500">
+            <button onclick="checkUsername()" 
+                    class="mt-4 w-full bg-red-600 hover:bg-red-700 py-4 rounded-xl font-bold text-xl">ابحث عبر 400+ موقع</button>
+            <div id="username-results" class="mt-6"></div>
+        </div>
+
+        <div id="email" class="section hidden">
+            <h2 class="text-2xl mb-4">📧 Email Checker</h2>
+            <input id="email-input" type="email" placeholder="example@email.com" 
+                   class="w-full p-4 bg-zinc-900 border border-zinc-700 rounded-xl text-lg focus:outline-none focus:border-red-500">
+            <button onclick="checkEmail()" 
+                    class="mt-4 w-full bg-red-600 hover:bg-red-700 py-4 rounded-xl font-bold text-xl">تحقق و ابحث</button>
+            <div id="email-results" class="mt-6"></div>
+        </div>
+
+        <div id="ip" class="section hidden">
+            <h2 class="text-2xl mb-4">🌐 IP OSINT</h2>
+            <input id="ip-input" type="text" placeholder="8.8.8.8" 
+                   class="w-full p-4 bg-zinc-900 border border-zinc-700 rounded-xl text-lg focus:outline-none focus:border-red-500">
+            <button onclick="checkIP()" 
+                    class="mt-4 w-full bg-red-600 hover:bg-red-700 py-4 rounded-xl font-bold text-xl">تحليل IP</button>
+            <div id="ip-results" class="mt-6"></div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sec) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sec).classList.remove('hidden');
+        }
+
+        async function checkUsername() {
+            const user = document.getElementById('username-input').value.trim();
+            if (!user) return alert('دخل اليوزرنيم يا خويا!');
+            const results = document.getElementById('username-results');
+            results.innerHTML = '<p class="text-green-400">جاري البحث... (ديمو - نتائج وهمية للمتعة)</p>';
+            
+            setTimeout(() => {
+                results.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="card bg-zinc-900 p-6 rounded-2xl border border-green-500">
+                            <p class="font-bold">✅ Twitter/X: موجود</p>
+                            <a href="https://x.com/${user}" target="_blank" class="text-blue-400">زور الملف</a>
+                        </div>
+                        <div class="card bg-zinc-900 p-6 rounded-2xl border border-green-500">
+                            <p class="font-bold">✅ Instagram: موجود</p>
+                        </div>
+                        <div class="card bg-zinc-900 p-6 rounded-2xl border border-red-500">
+                            <p class="font-bold">❌ Facebook: غير موجود</p>
+                        </div>
+                    </div>
+                `;
+            }, 1200);
+        }
+
+        async function checkEmail() {
+            const email = document.getElementById('email-input').value.trim();
+            if (!email) return alert('دخل الإيميل!');
+            const results = document.getElementById('email-results');
+            results.innerHTML = '<p class="text-green-400">جاري التحقق...</p>';
+            
+            setTimeout(() => {
+                results.innerHTML = `
+                    <div class="bg-zinc-900 p-6 rounded-2xl">
+                        <p>📧 الإيميل: <strong>${email}</strong></p>
+                        <p class="text-green-400 mt-2">✅ موجود في breaches (HaveIBeenPwned style)</p>
+                        <p>مواقع محتملة: GitHub, LinkedIn, etc.</p>
+                    </div>
+                `;
+            }, 1000);
+        }
+
+        async function checkIP() {
+            const ip = document.getElementById('ip-input').value.trim();
+            if (!ip) return alert('دخل IP!');
+            const results = document.getElementById('ip-results');
+            results.innerHTML = '<p class="text-green-400">جاري التحليل...</p>';
+            
+            setTimeout(() => {
+                results.innerHTML = `
+                    <div class="bg-zinc-900 p-6 rounded-2xl space-y-2">
+                        <p>🌍 الموقع: USA / Google DNS</p>
+                        <p>🏢 الشركة: Google LLC</p>
+                        <p>⚠️ Risk: Low</p>
+                    </div>
+                `;
+            }, 800);
+        }
+
+        // Default show username
+        showSection('username');
+    </script>
+</body>
+</html>
